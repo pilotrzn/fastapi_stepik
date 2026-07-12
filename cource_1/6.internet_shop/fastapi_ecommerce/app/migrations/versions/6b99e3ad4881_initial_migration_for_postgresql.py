@@ -1,8 +1,8 @@
-"""Create categories and products tables
+"""Initial migration for PostgreSQL
 
-Revision ID: 5e3aa1220526
+Revision ID: 6b99e3ad4881
 Revises: 
-Create Date: 2026-06-29 19:17:50.922158
+Create Date: 2026-07-05 16:46:01.650255
 
 """
 from typing import Sequence, Union
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = '5e3aa1220526'
+revision: str = '6b99e3ad4881'
 down_revision: Union[str, Sequence[str], None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
