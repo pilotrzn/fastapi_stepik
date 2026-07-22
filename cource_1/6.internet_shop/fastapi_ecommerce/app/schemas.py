@@ -1,4 +1,6 @@
-from pydantic import BaseModel, Field, ConfigDict
+from datetime import datetime
+
+from pydantic import BaseModel, Field, ConfigDict, EmailStr
 from decimal import Decimal
 
 
@@ -78,5 +80,56 @@ class Product(BaseModel):
     stock: int = Field(..., description="Количество товара на складе")
     category_id: int = Field(..., description="ID категории")
     is_active: bool = Field(..., description="Активность товара")
-
+    rating: float = Field(default=0, description="Рейтинг продукта")
     model_config = ConfigDict(from_attributes=True)
+
+
+class UserCreate(BaseModel):
+    email: EmailStr = Field(description="Email пользователя")
+    password: str = Field(min_length=8, description="Пароль (минимум 8 символов)")
+    role: str = Field(
+        default="buyer",
+        pattern="^(buyer|seller|admin)$",
+        description="Роль: 'buyer' или 'seller' или вообще admin",
+    )
+
+
+class User(BaseModel):
+    id: int
+    email: EmailStr
+    is_active: bool
+    role: str
+    model_config = ConfigDict(from_attributes=True)
+
+
+class RefreshTokenRequest(BaseModel):
+    refresh_token: str
+
+
+class AccessTokenRequest(BaseModel):
+    access_token: str
+
+
+class ReviewCreate(BaseModel):
+    """
+    Модель для создания отзыва на товар
+    """
+
+    # user_id: int = Field(..., description="ID пользователя, оставившего отзыв")
+    product_id: int = Field(..., description="ID товара, на который оставлен отзыв")
+    comment: str | None = Field(None, description="Комментарий к товару")
+    grade: int = Field(..., ge=1, le=5, description="Оценка товара")
+
+
+class Review(BaseModel):
+    """
+    Модель для ответа с отзывом о товаре
+    """
+
+    id: int = Field(..., description="Уникальный идентификатор отзыва")
+    user_id: int = Field(..., description="ID пользователя, оставившего отзыв")
+    product_id: int = Field(..., description="ID товара, на который оставлен отзыв")
+    comment: str | None = Field(None, description="Комментарий к товару")
+    comment_date: datetime = Field(..., description="Время, колда был оставлен отзыв")
+    grade: int = Field(..., ge=1, le=5, description="Оценка товара")
+    is_active: bool = Field(..., description="Активность отзыва")
