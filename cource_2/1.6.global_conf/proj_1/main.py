@@ -1,5 +1,6 @@
-from fastapi import FastAPI
-from config import Settings
+from fastapi import Depends, FastAPI
+
+from config import Settings, get_settings
 
 # Создаем экземпляр настроек при запуске приложения
 settings = Settings()
@@ -8,7 +9,7 @@ app = FastAPI()
 
 
 @app.get("/settings")
-async def get_app_settings():
+async def get_app_settings(settings: Settings = Depends(get_settings)):
     """
     Возвращает текущие настройки приложения.
     """

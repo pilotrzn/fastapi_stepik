@@ -1,5 +1,7 @@
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from functools import lru_cache
 from typing import Literal
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 # Наш класс настроек для приложения
@@ -17,3 +19,12 @@ class Settings(BaseSettings):
         env_file=".env",  # Pydantic будет искать файл .env
         env_file_encoding="utf-8",  # Указываем кодировку файла
     )
+
+
+# Функция, которая будет возвращать синглтон-экземпляр настроек
+@lru_cache  # Декоратор кэширует результат первого вызова
+def get_settings() -> Settings:
+    print(
+        "Загрузка настроек..."
+    )  # Это сообщение появится только один раз при первом запуске
+    return Settings()
