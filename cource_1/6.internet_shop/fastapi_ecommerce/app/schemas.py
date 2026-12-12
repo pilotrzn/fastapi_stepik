@@ -4,7 +4,6 @@ from fastapi.exceptions import RequestValidationError
 from pydantic import BaseModel, Field, ConfigDict, EmailStr, ValidationError
 from decimal import Decimal
 from fastapi import Form
-from sqlalchemy import except_
 
 
 class CategoryCreate(BaseModel):
